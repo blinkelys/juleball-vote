@@ -82,7 +82,7 @@ onUnmounted(() => {
 
 <template>
   <header class="mb-8 pt-10 text-center">
-    <h1 class="glow font-festive text-6xl font-bold text-gold-400 sm:text-7xl">Julebal</h1>
+    <h1 class="glow font-festive text-6xl font-bold text-gold-400 sm:text-7xl">Juleball</h1>
     <p class="mx-auto mt-3 max-w-md text-white/80">
       Stem på sangene du vil danse til! Du kan stemme én gang i minuttet, og gjerne på samme sang flere ganger.
     </p>
