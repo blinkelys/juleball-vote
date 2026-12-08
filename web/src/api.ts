@@ -21,7 +21,7 @@ export interface AdminRow {
   firstVotedAt: string;
 }
 
-const TOKEN_KEY = 'julebal-voter';
+const TOKEN_KEY = 'juleball-voter';
 export const http = axios.create({ baseURL: '/api', timeout: 15000 });
 
 async function voterToken(): Promise<string> {

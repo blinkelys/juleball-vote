@@ -38,21 +38,21 @@ jobs:
     needs: build
     # Self-hosted runner on the apps VM. Only runs for pushes to main in this
     # repo, never for pull requests (public repo: forks must not reach it).
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'blinkelys/julebal-vote'
-    runs-on: [self-hosted, julebal-deploy]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'blinkelys/juleball-vote'
+    runs-on: [self-hosted, juleball-deploy]
     concurrency:
       group: deploy-production
       cancel-in-progress: false
     steps:
       - name: Pull and rebuild
-        working-directory: /opt/julebal-vote
+        working-directory: /opt/juleball-vote
         run: |
           git fetch --quiet origin main
           git reset --hard "$GITHUB_SHA"
           docker compose up -d --build --wait --remove-orphans
           docker image prune -f
       - name: Show status
-        working-directory: /opt/julebal-vote
+        working-directory: /opt/juleball-vote
         run: |
           git log -1 --oneline
           docker compose ps
